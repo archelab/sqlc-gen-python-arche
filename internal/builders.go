@@ -261,8 +261,8 @@ func (gen *PythonGenerator) buildQueries(tables []core.Table) ([]core.Query, err
 		}
 
 		// param-bundling: the keyword-only-vs-bundle boundary is driven
-		// by query_parameter_limit (qpl, default 1). When the param count
-		// exceeds qpl the args bundle into a generated `<Method>Params` struct
+		// by query_parameter_limit (qpl, default 4 in core/config.go). When
+		// the param count exceeds qpl the args bundle into a generated `<Method>Params` struct
 		// passed positionally as `arg` (body reads arg.field); at-or-below qpl
 		// (and the single-param case) the args stay flat keyword-only. :copyfrom
 		// ALWAYS bundles regardless of qpl (the upstream contract). qpl==0 means
